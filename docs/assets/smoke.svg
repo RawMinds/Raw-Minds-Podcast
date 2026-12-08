@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <filter id="fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .015" numOctaves="3" seed="17" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="180" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <radialGradient id="soft"><stop stop-color="#d3c4b8" stop-opacity=".65"/><stop offset="1" stop-color="#d3c4b8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g filter="url(#fog)" fill="url(#soft)"><ellipse cx="270" cy="475" rx="470" ry="120"/><ellipse cx="850" cy="350" rx="420" ry="90"/><ellipse cx="600" cy="620" rx="570" ry="115"/></g>
+</svg>

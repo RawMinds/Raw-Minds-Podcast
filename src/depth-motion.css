@@ -1,0 +1,29 @@
+/* Quiet depth at rest; dimensional cards respond to pointer and keyboard. */
+.depth-card{position:relative;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s;isolation:isolate}
+.depth-card.depth-active,.depth-card:focus-visible{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-9px);filter:drop-shadow(0 22px 20px #0008);z-index:2}
+.depth-card:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--light-x,50%) var(--light-y,30%),#ffd2bb24,transparent 60%);border:1px solid #ed4d3855;transition:opacity .3s;border-radius:inherit}
+.depth-card.depth-active:after,.depth-card:focus-visible:after{opacity:1}
+.depth-card h3,.depth-card .card-meta,.depth-card .eyebrow{transform:translateZ(22px)}
+.depth-card .content-image,.depth-card .card-image{transform:translateZ(12px)}
+.depth-section{perspective:1400px}
+.depth-section .section-heading,.depth-section .collection-heading{transform:translateY(calc(var(--section-drift,0px)*.35))}
+#about .about-portrait,[data-depth-portrait]{transform:perspective(1400px) translateY(var(--section-drift,0px)) rotateY(var(--portrait-turn,0deg));box-shadow:25px 25px 0 -20px #ed4d38,0 30px 70px #0008;transform-origin:50% 50%}
+#about .about-copy{transform:translateY(calc(var(--section-drift,0px)*-.4))}
+#guests .content-image{border-radius:2px;box-shadow:0 14px 30px #0005}
+#shorts .depth-card:nth-child(even){margin-top:28px}
+.mind-words{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;perspective:800px}
+.mind-words span{position:absolute;top:48%;left:10%;font:800 clamp(32px,6vw,110px)/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#f4d7cd;text-shadow:0 0 45px #f54c3677;opacity:0;will-change:transform,opacity}
+.mind-words span:nth-child(even){left:auto;right:10%;top:34%}
+.journey,.rm-cinema{height:1000svh}.stage{overflow:clip}
+.collection{margin-top:0;padding-top:100px}
+.reduced-motion .depth-card,.reduced-motion .depth-section *{transform:none!important;animation:none!important}.reduced-motion .mind-words{display:none}
+.depth-reduced .depth-card,.depth-reduced .depth-section [data-depth-portrait],.depth-reduced #about .about-portrait,.depth-reduced #about .about-copy,.depth-reduced .depth-section .section-heading,.depth-reduced .depth-section .collection-heading{transform:none!important;transition:none!important}.depth-reduced .mind-words{display:none}
+@media(max-width:600px){#shorts .depth-card:nth-child(even){margin-top:18px}.mind-words span{font-size:9vw;left:6%;letter-spacing:.04em}.mind-words span:nth-child(even){right:6%}}
+.stage[data-chapter="04"] .chapter-copy{top:18%;max-width:75%;pointer-events:none}.stage[data-chapter="04"] .chapter-copy h2{font-size:clamp(28px,3vw,46px)}
+
+/* Cards emerge from their own centres; the page and headings stay steady. */
+.depth-card{transform-origin:center center}
+.depth-card.depth-pending{opacity:0;transform:scale(.54)}
+.depth-card.depth-pending:focus-within{opacity:1;transform:none}
+
+@media(max-width:600px){.depth-section .text-display{font-size:clamp(1.8rem,9vw,3.25rem);overflow-wrap:anywhere}.depth-section .flex>div{min-width:0}}

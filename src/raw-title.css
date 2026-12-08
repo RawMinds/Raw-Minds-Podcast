@@ -1,0 +1,7 @@
+.raw-title{position:relative;isolation:isolate;overflow:visible!important}
+.raw-title .raw-title-fallback{display:block!important;color:#eae7df!important}
+.raw-title .raw-title-fallback>span{color:#ff503b!important}
+.raw-title.raw-title-ready .raw-title-fallback{opacity:0}
+.raw-title .raw-title-canvas,.rm-cinema .raw-title .raw-title-canvas{position:absolute;inset:-16% -16%;width:132%;height:132%;opacity:0;pointer-events:none;object-fit:contain;object-position:center;filter:drop-shadow(5px 12px 12px #0008);max-width:none}
+.raw-title.raw-title-ready .raw-title-canvas,.rm-cinema .raw-title.raw-title-ready .raw-title-canvas{opacity:1}
+@media(max-width:600px){.raw-title .raw-title-canvas,.rm-cinema .raw-title .raw-title-canvas{inset:-5% -4%;width:108%;height:110%}}

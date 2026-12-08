@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page unavailable | Raw Minds</title>
+  <script>
+    const here = new URL(location.href);
+    const base = here.hostname === 'rawminds.github.io' && here.pathname.startsWith('/Raw-Minds-Podcast/')
+      ? '/Raw-Minds-Podcast/' : '/';
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('main a').href = base;
+    });
+    const page = '/' + here.pathname.slice(base.length);
+    if (/^\/(?:home|about|apply|contact|sponsor|support|store|(?:episodes|guests|clips|shorts)(?:\/[\w-]+)?|series\/raw-minds(?:\/page\/\d+)?)\/?$/i.test(page)) {
+      here.pathname = base;
+      here.searchParams.set('rm_page', page);
+      location.replace(here.href);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>This Raw Minds page is unavailable</h1>
+    <p><a href="/">Visit Raw Minds</a></p>
+  </main>
+</body>
+</html>
