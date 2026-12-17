@@ -8,6 +8,7 @@
     const isProject = location.pathname === projectPath || location.pathname.startsWith(projectPath + '/');
     document.querySelector('base').href = isProject ? projectPath + '/' : '/';
   </script>
+  <meta name="google-site-verification" content="2YhMubxpCdDCOgX68075D7dNQzjsfIl4yoUeO8umxwU" />
   <meta name="theme-color" content="#0b0b0b" />
   <meta name="description" content="Raw Minds is a Canadian men's mental health podcast with Erick. Honest conversations about trauma, grief, addiction, recovery and fatherhood." />
   <title>Raw Minds | Men's Mental Health Podcast with Erick</title>
@@ -129,10 +130,100 @@
       <h3>INFORMATION</h3><a href="#about">About Erick</a>
       <p>INDEPENDENT MEDIA &amp; COMMUNITY<br>RAW MINDS SOCIETY</p>
     </div>
+    <div class="analytics-preferences" aria-label="Analytics privacy preferences">
+      <p id="analytics-notice">Optional analytics help us measure podcast referrals. If you allow them, Google Analytics receives basic campaign and interaction information. We do not intentionally send episode titles, search terms, or inquiry details.</p>
+      <button type="button" id="analytics-allow">Allow optional analytics</button>
+      <button type="button" id="analytics-deny">Decline optional analytics</button>
+      <p role="status" id="analytics-status"></p>
+    </div>
   </footer>
   <dialog id="archive-dialog" class="archive-dialog" aria-labelledby="archive-title"><div class="archive-head"><h2 id="archive-title">Podcast archive</h2><button class="close-archive" type="button" aria-label="Close archive">CLOSE ✕</button></div><div class="archive-controls"><input type="search" aria-label="Search archive" placeholder="Search titles, guests or topics"/><select aria-label="Filter by season"><option value="">All seasons</option><option value="2">Season 2</option><option value="1">Season 1</option></select></div><p role="status"></p><div class="archive-grid"></div><button type="button" class="load-more">LOAD MORE</button></dialog>
   <noscript><p class="noscript">The scroll experience needs JavaScript. You can still browse the images and learn about Raw Minds below.</p></noscript>
   <script type="module" src="/src/main.ts"></script>
+<script type="module">
+  const storageKey = 'rawminds-analytics-consent-v1';
+  const id = 'G-ZNXC7W924E';
+  const safePage = {page_location:'https://rawminds.ca/',page_title:'Raw Minds',page_referrer:''};
+  let choice = 'unset';
+  try { choice = localStorage.getItem(storageKey) || 'unset'; } catch {}
+  let active = false;
+  let initialized = false;
+  const status = document.getElementById('analytics-status');
+  const allowedSources = new Set(['youtube','instagram','tiktok','facebook','spotify','apple','podcast','email','guest']);
+  const allowedMedia = new Set(['social','podcast','referral','email']);
+  const q = new URLSearchParams(location.search);
+  const source = q.get('utm_source') || '';
+  const medium = q.get('utm_medium') || '';
+  const campaign = allowedSources.has(source) && allowedMedia.has(medium) && q.get('utm_campaign') === 'phase_one'
+    ? {campaign_source:source,campaign_medium:medium,campaign_name:'phase_one'} : {};
+  function updateStatus() {
+    status.textContent = choice === 'granted' ? 'Optional analytics allowed.' : choice === 'denied' ? 'Optional analytics declined.' : 'Optional analytics are off until you allow them.';
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    if (!initialized) {
+      initialized = true;
+      window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('js',new Date());
+      window.gtag('config',id,{...safePage,...campaign,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:2592000,cookie_update:false,ignore_referrer:true});
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.append(tag);
+      window.gtag('event','page_view',safePage);
+    } else {
+      window.gtag('consent','update',{analytics_storage:'granted'});
+    }
+  }
+  function choose(next) {
+    choice = next;
+    try { localStorage.setItem(storageKey,next); } catch {}
+    if (next === 'granted') start();
+    else {
+      active = false;
+      window['ga-disable-' + id] = true;
+      if (initialized) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      for (const part of document.cookie.split(';')) {
+        const name = part.split('=')[0].trim();
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = name+'=; Max-Age=0; path=/';
+          document.cookie = name+'=; Max-Age=0; path=/; domain=rawminds.ca';
+        }
+      }
+    }
+    updateStatus();
+  }
+  document.getElementById('analytics-allow').addEventListener('click',()=>choose('granted'));
+  document.getElementById('analytics-deny').addEventListener('click',()=>choose('denied'));
+  updateStatus();
+  if (choice === 'granted') start();
+  function track(name) {
+    if (active && choice==='granted') window.gtag('event',name,safePage);
+  }
+  document.addEventListener('click',event=>{
+    const a = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) {
+      if (/subject=Guest%20inquiry/i.test(href)) track('guest_inquiry_click');
+      if (/subject=Sponsorship%20inquiry/i.test(href)) track('sponsor_inquiry_click');
+      return;
+    }
+    let u;
+    try { u = new URL(href,location.origin); } catch { return; }
+    if (['open.spotify.com','podcasters.spotify.com','creators.spotify.com'].includes(u.hostname)) track('spotify_click');
+    else if (['youtube.com','www.youtube.com','youtu.be'].includes(u.hostname)) track('youtube_click');
+    else if (u.hostname==='podcasts.apple.com') track('apple_click');
+  },true);
+  document.addEventListener('play',event=>{
+    if (event.target instanceof HTMLAudioElement) track('episode_play');
+  },true);
+</script>
 </body>
 </html>
 
