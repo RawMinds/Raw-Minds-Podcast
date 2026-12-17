@@ -4,7 +4,7 @@ import { sitePath } from './site-path';
 type Episode = { id: string; title: string; thumbnail: string; url: string; watchUrl?: string; published: string };
 type Feed = { episodes: Episode[]; checkedAt: string; stale?: boolean };
 
-const showUrl = 'https://open.spotify.com/show/3I7hBJgYDdS8UQpbMl9bdt';
+const showUrl = 'https://open.spotify.com/show/2DTczix6Egs7fscQiqCpfa';
 
 export function connectEpisodes() {
   const backdrop = document.querySelector<HTMLImageElement>('#episode-artwork')!;
