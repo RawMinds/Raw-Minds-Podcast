@@ -60,3 +60,11 @@
 @media(max-width:750px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.section-heading{display:block}.involvement-grid{grid-template-columns:1fr}.involvement-grid>a+a{border-left:0;border-top:1px solid var(--line)}.store-section{grid-template-columns:1fr;gap:30px}.newsletter-section{display:block}.solid-link{display:inline-block;margin-top:10px}.full-footer{grid-template-columns:1fr 1fr}.content-section{padding:65px 7%}.story-section{padding-top:0}.about{padding:60px 7%}.site-header nav{display:none}}
 @media(max-width:480px){.content-grid{grid-template-columns:1fr}.shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 15px}.short-card h3{font-size:24px}.content-card h3{font-size:28px}.about-portrait{aspect-ratio:4/5;max-height:none;object-fit:contain}.newsletter-section h2{font-size:49px}.full-footer{gap:35px 20px}.full-footer .footer-brand{grid-column:1/-1}.section-end{text-align:left}.collection-heading>p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.content-card:hover img{transform:none}.content-image img{transition:none}}
+
+/* Optional analytics controls: keep the original four footer columns intact. */
+.full-footer .analytics-preferences{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:#c1b9b0;font-size:12px;max-width:100%}
+.full-footer .analytics-preferences p{margin:0 0 12px;max-width:66ch;line-height:1.6}
+.analytics-preferences button{background:transparent;color:#e8e0d9;border:1px solid #756a63;padding:9px 12px;font:inherit;margin:0 8px 8px 0;cursor:pointer}
+.analytics-preferences button:focus-visible{outline:2px solid #ea402f;outline-offset:3px}
+.analytics-preferences button:hover{border-color:#ea402f}
+.full-footer .analytics-preferences p{font-size:13px;letter-spacing:normal;color:#c1b9b0}

@@ -155,7 +155,7 @@
   const source = q.get('utm_source') || '';
   const medium = q.get('utm_medium') || '';
   const campaign = allowedSources.has(source) && allowedMedia.has(medium) && q.get('utm_campaign') === 'phase_one'
-    ? {campaign_source:source,campaign_medium:medium,campaign_name:'phase_one'} : {};
+    ? {campaign_source:source,campaign_medium:medium,campaign_name:'phase_one'} : {campaign_source:'direct',campaign_medium:'none',campaign_name:'unattributed'};
   function updateStatus() {
     status.textContent = choice === 'granted' ? 'Optional analytics allowed.' : choice === 'denied' ? 'Optional analytics declined.' : 'Optional analytics are off until you allow them.';
   }
@@ -173,6 +173,7 @@
       window.gtag('config',id,{...safePage,...campaign,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:2592000,cookie_update:false,ignore_referrer:true});
       const tag = document.createElement('script');
       tag.async = true;
+      tag.referrerPolicy = 'no-referrer';
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.append(tag);
       window.gtag('event','page_view',safePage);
